@@ -1,0 +1,13 @@
+SQL(Structured Query Language)은 관계형 데이터베이스에 데이터를 만들고, 찾고, 고치고, 지우는 명령을 내리는 언어다. 거의 모든 관계형 데이터베이스가 SQL을 쓰고, 기본 문법은 공통이다. 다만 MySQL, PostgreSQL, Oracle마다 세부 문법이 조금씩 달라서 이것을 방언이라고 부른다.
+
+SQL 명령은 하는 일에 따라 나눈다. 데이터 정의 언어(DDL)는 표의 구조를 만들고 바꾸고 지운다. CREATE, ALTER, DROP이 여기에 속한다. 데이터 조작 언어(DML)는 데이터 자체를 다루고 SELECT, INSERT, UPDATE, DELETE가 여기에 속한다. 데이터 제어 언어(DCL)는 권한을 주거나 뺏는 GRANT와 REVOKE이고, 트랜잭션 제어 언어(TCL)는 COMMIT과 ROLLBACK이다.
+
+표를 만드는 문장은 CREATE TABLE이다. 예를 들어 CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(50), age INT);는 id, name, age 세 칸을 가진 users 표를 만든다. 각 칸에는 데이터 타입을 정해 주고, id에는 행을 구분하는 기본 키를 지정했다.
+
+데이터를 넣을 때는 INSERT INTO users (id, name, age) VALUES (1, '민수', 25);처럼 쓴다. 문자열은 작은따옴표로 감싼다. 데이터를 찾을 때는 SELECT name, age FROM users WHERE age >= 20;처럼 쓴다. SELECT 뒤에는 가져올 칸을, FROM 뒤에는 표 이름을, WHERE 뒤에는 조건을 적는다. 모든 칸을 가져오려면 *를 쓴다.
+
+데이터를 고칠 때는 UPDATE users SET age = 26 WHERE id = 1;이고, 지울 때는 DELETE FROM users WHERE id = 1;이다. 이 두 명령에서 WHERE를 빼먹으면 표 전체의 모든 행이 바뀌거나 지워진다. 실무에서 흔한 사고라서, 실행 전에 같은 조건으로 SELECT를 먼저 해서 대상 행을 확인하는 습관이 필요하다.
+
+SQL 키워드는 대소문자를 구분하지 않지만, 읽기 쉽게 키워드를 대문자로 쓰는 것이 관례다. 문장은 세미콜론으로 끝낸다. 표 이름과 칸 이름은 데이터베이스와 설정에 따라 대소문자를 구분하기도 한다.
+
+SQL은 어떻게 가져올지가 아니라 무엇을 가져올지를 적는 선언형 언어다. "나이가 20 이상인 사용자의 이름을 줘"라고 쓰면, 어떤 순서로 찾을지는 데이터베이스가 알아서 정한다.

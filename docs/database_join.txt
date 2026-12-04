@@ -1,0 +1,15 @@
+JOIN은 두 개 이상의 표를 공통된 값으로 이어서 하나의 결과로 가져오는 SQL 기능이다. 관계형 데이터베이스는 정보를 표별로 나누어 저장하기 때문에, 회원 이름과 그 회원의 주문 내역처럼 여러 표에 걸친 정보를 한 번에 보려면 JOIN이 필요하다.
+
+예를 들어 users 표에 id와 name이 있고 orders 표에 id, user_id, item이 있다고 하자. orders의 user_id는 users의 id를 가리킨다. 이 둘을 이으려면 SELECT users.name, orders.item FROM users JOIN orders ON users.id = orders.user_id;라고 쓴다. ON 뒤에는 두 표를 어떤 값으로 이을지 조건을 적는다.
+
+INNER JOIN은 양쪽 표에서 조건이 맞는 행만 가져온다. 그냥 JOIN이라고 쓰면 대부분 INNER JOIN이다. 주문이 없는 회원은 결과에 나오지 않는다.
+
+LEFT JOIN은 왼쪽 표의 모든 행을 가져오고, 오른쪽 표에 짝이 없으면 그 칸을 NULL로 채운다. 주문이 없는 회원도 결과에 나오고, 주문 칸만 NULL이 된다. 그래서 "주문한 적 없는 회원 찾기"는 LEFT JOIN으로 가져온 뒤 오른쪽 칸이 NULL인 행을 고르면 된다. RIGHT JOIN은 반대로 오른쪽 표를 기준으로 한다.
+
+FULL OUTER JOIN은 양쪽의 모든 행을 가져오고 짝이 없는 쪽은 NULL로 채운다. MySQL은 이 문법을 지원하지 않아서, LEFT JOIN과 RIGHT JOIN의 결과를 UNION으로 합쳐서 같은 결과를 만든다. 데이터베이스마다 지원하는 JOIN이 다를 수 있다.
+
+ON 조건을 빠뜨리거나 잘못 쓰면 한 표의 모든 행이 다른 표의 모든 행과 짝지어지는 곱집합이 만들어진다. 행이 1,000개인 표 둘을 이으면 100만 행이 나오므로 결과가 폭증하고 매우 느려진다. 이것을 CROSS JOIN이라고 하고, 일부러 쓰는 경우가 아니면 실수다.
+
+표 이름이 길면 FROM users u JOIN orders o ON u.id = o.user_id처럼 별칭을 붙여서 짧게 쓴다. 두 표에 같은 이름의 칸이 있을 때는 어느 표의 칸인지 표 이름이나 별칭을 붙여서 구분해야 한다.
+
+JOIN의 성능은 연결하는 칸에 인덱스가 있는지에 크게 좌우된다. 외래 키로 쓰는 칸에는 보통 인덱스를 만들어 둔다. 표가 크고 JOIN이 느리면 EXPLAIN으로 실행 계획을 확인한다.
