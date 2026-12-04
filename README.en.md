@@ -5,7 +5,7 @@
 A RAG (retrieval-augmented generation) system that routes each question to the right **department** and answers **only from that department's documents, with citations**.
 It is a learning and portfolio project: built **from scratch without a framework** to understand how RAG works, and **measured** at every step.
 
-![Architecture](terra_brain_map_2026-12-04.png)
+![Architecture](terra_brain_map_2026-12-04.en.png)
 
 > **Status: prototype (v0).** This version shows how a hand-built RAG works, together with measured results.
 > The next stage (the "formal" version) will replace the internals with a framework such as LangChain, LlamaIndex or Haystack and compare it against this implementation using the same documents and questions.

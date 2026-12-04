@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Terra Brain System architecture (2026-12-04)</title>
+<style>
+  :root{--bg:#f4f6f9;--surface:#fff;--fg:#1b2430;--muted:#5a6676;--line:#c9d1dc;
+        --built:#1d6f5c;--built-bg:#e2f2ec;--plan:#4a56b8;--plan-bg:#ecedfa;--warn:#9a5a0a;--warn-bg:#fbefd9;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI","Noto Sans",system-ui,sans-serif;width:1600px;padding:34px 44px 24px}
+  h1{margin:0;font-size:46px;font-weight:700}
+  .sub{margin:8px 0 22px;color:var(--muted);font-size:20px}
+  .pills{display:flex;gap:12px;margin-bottom:10px}
+  .pill{flex:1;text-align:center;padding:12px 2px;border-radius:999px;border:2px solid var(--built);background:var(--built-bg);color:var(--built);font-weight:700;font-size:17px;white-space:nowrap}
+  .pill.part{border-style:dashed;border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}
+  .pill.plan{border-style:dashed;border-color:var(--plan);background:var(--plan-bg);color:var(--plan)}
+  .legend{display:flex;gap:26px;font-size:15px;color:var(--muted);margin:6px 0 20px}
+  .legend span::before{content:"";display:inline-block;width:26px;height:14px;border-radius:4px;border:2px solid;margin-right:8px;vertical-align:-2px}
+  .legend .b::before{border-color:var(--built);background:var(--built-bg)}
+  .legend .w::before{border-color:var(--warn);background:var(--warn-bg);border-style:dashed}
+  .legend .p::before{border-color:var(--plan);background:var(--plan-bg);border-style:dashed}
+  .flow{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+  .box{border:2px solid var(--built);background:var(--built-bg);border-radius:12px;padding:12px 14px}
+  .box h3{margin:0 0 4px;font-size:20px}
+  .box p{margin:2px 0;font-size:14px;color:var(--muted);line-height:1.45}
+  .box b{color:var(--fg)}
+  .arrow{font-size:30px;color:var(--muted);flex:none;line-height:1}
+  .depts{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+  .dept{background:var(--surface);border:1.5px solid var(--built);border-radius:8px;padding:5px 9px;font-size:14px}
+  .dept b{display:block;font-size:15px}
+  .dept span{color:var(--muted);font-size:12px}
+  .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+  .card h2{margin:0 0 8px;font-size:21px}
+  .card p,.card li{font-size:15px;line-height:1.6;color:var(--muted);margin:3px 0}
+  .card ul{margin:4px 0;padding-left:20px}
+  .card.warn{border-color:var(--warn)}
+  .card.plan{border:2px dashed var(--plan)}
+  .tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:700;margin-right:4px;background:var(--built-bg);color:var(--built)}
+  .tag.p{background:var(--plan-bg);color:var(--plan)}
+  .tag.w{background:var(--warn-bg);color:var(--warn)}
+  .bar{height:20px;background:#e5e9ef;border-radius:5px;margin:3px 0 10px;position:relative}
+  .bar i{display:block;height:100%;border-radius:5px}
+  .big{font-size:34px;font-weight:700;color:var(--built)}
+  .foot{font-size:13px;color:var(--muted);margin-top:6px}
+</style></head><body>
+
+<h1>Terra Brain System <span style="font-size:24px;color:var(--plan)">Prototype (v0)</span></h1>
+<div class="sub">A self-built RAG: it routes each question to the right department, and the AI answers only from that department's documents, with citations (as of 2026-12-04)</div>
+
+<div class="pills">
+  <div class="pill">1 Search engine ✓</div>
+  <div class="pill">2 Vector search ✓</div>
+  <div class="pill">3 RAG answers ✓</div>
+  <div class="pill">4 Departments ✓</div>
+  <div class="pill">5 Ops &amp; monitoring ✓</div>
+  <div class="pill part">6 Deploy (Docker ✓)</div>
+  <div class="pill plan">Formal version (planned)</div>
+</div>
+<div class="legend"><span class="b">Done</span><span class="w">Partly done</span><span class="p">Planned</span></div>
+
+<div class="flow">
+  <div class="box" style="width:170px"><h3>Question</h3><p>Terminal chat<br><b>chat.py</b><br>(my PC / Docker container)</p></div>
+  <div class="arrow">→</div>
+  <div class="box" style="width:230px"><h3>Router</h3><p>Turns the question into an <b>embedding (bge-m3)</b> and compares it with each department's centroid to pick one</p><p>Adopted after comparing with a keyword router on the same questions</p></div>
+  <div class="arrow">→</div>
+  <div class="box" style="width:400px"><h3>10 departments · 62 docs</h3>
+    <div class="depts">
+      <div class="dept"><b>Network · 9</b><span>DNS · TCP · DHCP · NAT</span></div>
+      <div class="dept"><b>Security · 8</b><span>HTTPS · XSS · encryption</span></div>
+      <div class="dept"><b>System · 7</b><span>Linux · cron · logs</span></div>
+      <div class="dept"><b>AI · 9</b><span>RAG · hallucination · DL</span></div>
+      <div class="dept"><b>Quantum · 6</b><span>qubits · post-quantum crypto</span></div>
+      <div class="dept"><b>Database · 4</b><span>index · JOIN · SQL</span></div>
+      <div class="dept"><b>Programming · 5</b><span>Python · threads</span></div>
+      <div class="dept"><b>Algorithm · 4</b><span>hash · binary search · BFS</span></div>
+      <div class="dept"><b>Cloud · 5</b><span>EC2 · S3 · auto scaling</span></div>
+      <div class="dept"><b>DevOps · 5</b><span>Docker · CI/CD · deploys</span></div>
+    </div></div>
+  <div class="arrow">→</div>
+  <div class="box" style="width:200px"><h3>Retrieval</h3><p>Search the department first; if weak, <b>search everything</b> (fallback, margin 0.05)</p><p>Keep the top <b>3 chunks</b> (CPU, free)</p></div>
+  <div class="arrow">→</div>
+  <div class="box" style="width:200px"><h3>Local LLM</h3><p><b>Gemma 12B</b> (4-bit, WSL GPU)</p><p>Department tone + common rules. Answers only from the chunks, else <b>“not answerable”</b></p></div>
+  <div class="arrow">→</div>
+  <div class="box" style="width:150px"><h3>Answer + sources</h3><p>[source: file chunk N]<br>a person can check the original</p></div>
+</div>
+
+<div class="row">
+  <div class="card"><h2>Knowledge base</h2>
+    <p><b>62</b> documents → <b>425</b> chunks → 1024 numbers each (.npy). The document title is put in front of each chunk before embedding.</p>
+    <p><span class="tag w">Note</span>Some documents were first drafted by AI and then reviewed by the developer.</p></div>
+  <div class="card"><h2>Operations &amp; monitoring (stage 5)</h2>
+    <p>One log line per question (JSONL) <b>+ MySQL</b> <code>call_logs</code> table. The question text is never stored, only its length.</p>
+    <p>Summaries (Python and SQL results match) → <b>anomaly detection</b> (Isolation Forest, 60 log lines, <b>demo-level</b>).</p></div>
+  <div class="card"><h2>Docker setup (part of stage 6)</h2>
+    <p><b>app container</b>: router, retrieval, logging (CPU torch)</p>
+    <p><b>MySQL container</b>: least-privilege account (read and insert only)</p>
+    <p><b>LLM server</b>: outside Docker, in WSL on the GPU (127.0.0.1 only)</p>
+    <p>Secrets only in .env, never inside the image.</p></div>
+</div>
+
+<div class="row">
+  <div class="card"><h2>Measured results (practice questions)</h2>
+    <p>Router accuracy (22 documents)</p>
+    <p>Keyword router <b>7/24 (29%)</b></p>
+    <div class="bar"><i style="width:29%;background:#9aa4b5"></i></div>
+    <p>Embedding router <b>22/24 (92%)</b></p>
+    <div class="bar"><i style="width:92%;background:var(--built)"></i></div>
+    <p>Growing from 22 to 57 docs and 5 to 10 departments: 22/24 → <b>20/24</b> (accuracy drops as the knowledge base grows)</p></div>
+  <div class="card warn"><h2>Known limitations</h2>
+    <ul>
+      <li>Multi-part questions get only <b>partial answers</b> (3-chunk limit)</li>
+      <li>Chunk-level retrieval misses (e.g. a TCP question with no hint)</li>
+      <li>Few evaluation questions, written during development (no held-out set); the 0.05 fallback margin was tuned on them</li>
+      <li>No attack-question security testing yet (threat map only)</li>
+    </ul></div>
+  <div class="card plan"><h2>Next: formal Terra Brain</h2>
+    <ul>
+      <li>Swap in a framework (LangChain / LlamaIndex / Haystack) and <b>compare on the same documents and questions</b></li>
+      <li>Hybrid search · reranking · query decomposition</li>
+      <li>A sector layer + a finance sector</li>
+      <li>API and web UI, AWS deployment, connect to an AI assistant as a tool</li>
+    </ul></div>
+</div>
+
+<div class="foot">* Documents and questions are practice material written by hand, so real-world performance may differ. Retrieval and the LLM both run on my own PC (no usage fees).</div>
+</body></html>

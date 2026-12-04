@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>Terra Brain System 構成図 (2026-12-04)</title>
+<style>
+  :root{--bg:#f4f6f9;--surface:#fff;--fg:#1b2430;--muted:#5a6676;--line:#c9d1dc;
+        --built:#1d6f5c;--built-bg:#e2f2ec;--plan:#4a56b8;--plan-bg:#ecedfa;--warn:#9a5a0a;--warn-bg:#fbefd9;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:"Yu Gothic","Meiryo","Noto Sans JP",system-ui,sans-serif;width:1600px;padding:34px 44px 24px}
+  h1{margin:0;font-size:46px;font-weight:700}
+  .sub{margin:8px 0 22px;color:var(--muted);font-size:20px}
+  .pills{display:flex;gap:12px;margin-bottom:10px}
+  .pill{flex:1;text-align:center;padding:12px 2px;border-radius:999px;border:2px solid var(--built);background:var(--built-bg);color:var(--built);font-weight:700;font-size:17px;white-space:nowrap}
+  .pill.part{border-style:dashed;border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}
+  .pill.plan{border-style:dashed;border-color:var(--plan);background:var(--plan-bg);color:var(--plan)}
+  .legend{display:flex;gap:26px;font-size:15px;color:var(--muted);margin:6px 0 20px}
+  .legend span::before{content:"";display:inline-block;width:26px;height:14px;border-radius:4px;border:2px solid;margin-right:8px;vertical-align:-2px}
+  .legend .b::before{border-color:var(--built);background:var(--built-bg)}
+  .legend .w::before{border-color:var(--warn);background:var(--warn-bg);border-style:dashed}
+  .legend .p::before{border-color:var(--plan);background:var(--plan-bg);border-style:dashed}
+  .flow{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+  .box{border:2px solid var(--built);background:var(--built-bg);border-radius:12px;padding:12px 14px}
+  .box h3{margin:0 0 4px;font-size:20px}
+  .box p{margin:2px 0;font-size:14px;color:var(--muted);line-height:1.45}
+  .box b{color:var(--fg)}
+  .arrow{font-size:30px;color:var(--muted);flex:none;line-height:1}
+  .depts{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+  .dept{background:var(--surface);border:1.5px solid var(--built);border-radius:8px;padding:5px 9px;font-size:14px}
+  .dept b{display:block;font-size:15px}
+  .dept span{color:var(--muted);font-size:12px}
+  .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+  .card h2{margin:0 0 8px;font-size:21px}
+  .card p,.card li{font-size:15px;line-height:1.6;color:var(--muted);margin:3px 0}
+  .card ul{margin:4px 0;padding-left:20px}
+  .card.warn{border-color:var(--warn)}
+  .card.plan{border:2px dashed var(--plan)}
+  .tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:700;margin-right:4px;background:var(--built-bg);color:var(--built)}
+  .tag.p{background:var(--plan-bg);color:var(--plan)}
+  .tag.w{background:var(--warn-bg);color:var(--warn)}
+  .bar{height:20px;background:#e5e9ef;border-radius:5px;margin:3px 0 10px;position:relative}
+  .bar i{display:block;height:100%;border-radius:5px}
+  .big{font-size:34px;font-weight:700;color:var(--built)}
+  .foot{font-size:13px;color:var(--muted);margin-top:6px}
+</style></head><body>
+
+<h1>Terra Brain System <span style="font-size:24px;color:var(--plan)">プロトタイプ (v0)</span></h1>
+<div class="sub">自作 RAG：質問を適切な担当に振り分け、その担当の資料だけを根拠に、AI が出典つきで回答するシステム（2026-12-04 時点）</div>
+
+<div class="pills">
+  <div class="pill">1 検索エンジン ✓</div>
+  <div class="pill">2 ベクトル検索 ✓</div>
+  <div class="pill">3 RAG 回答 ✓</div>
+  <div class="pill">4 担当構成 ✓</div>
+  <div class="pill">5 運用・監視 ✓</div>
+  <div class="pill part">6 デプロイ (Docker ✓)</div>
+  <div class="pill plan">正式版（予定）</div>
+</div>
+<div class="legend"><span class="b">完成</span><span class="w">一部完成</span><span class="p">これから作るもの</span></div>
+
+<div class="flow">
+  <div class="box" style="width:170px"><h3>質問</h3><p>ターミナル対話<br><b>chat.py</b><br>(自分の PC / Docker)</p></div>
+  <div class="arrow">→</div>
+  <div class="box" style="width:230px"><h3>受付担当（ルーター）</h3><p>質問を<b>埋め込み(bge-m3)</b>に変換し、担当ごとの代表ベクトルと比べて担当を選ぶ</p><p>キーワード方式と同じ質問で比較した上で採用</p></div>
+  <div class="arrow">→</div>
+  <div class="box" style="width:400px"><h3>担当 10 名 · 文書 62 件</h3>
+    <div class="depts">
+      <div class="dept"><b>ネットワーク · 9</b><span>DNS · TCP · DHCP · NAT</span></div>
+      <div class="dept"><b>セキュリティ · 8</b><span>HTTPS · XSS · 暗号化</span></div>
+      <div class="dept"><b>システム · 7</b><span>Linux · cron · ログ</span></div>
+      <div class="dept"><b>AI · 9</b><span>RAG · ハルシネーション</span></div>
+      <div class="dept"><b>量子 · 6</b><span>量子ビット · 耐量子暗号</span></div>
+      <div class="dept"><b>データベース · 4</b><span>インデックス · JOIN · SQL</span></div>
+      <div class="dept"><b>プログラミング · 5</b><span>Python · スレッド</span></div>
+      <div class="dept"><b>アルゴリズム · 4</b><span>ハッシュ · 二分探索 · BFS</span></div>
+      <div class="dept"><b>クラウド · 5</b><span>EC2 · S3 · オートスケール</span></div>
+      <div class="dept"><b>DevOps · 5</b><span>Docker · CI/CD · デプロイ</span></div>
+    </div></div>
+  <div class="arrow">→</div>
+  <div class="box" style="width:200px"><h3>検索</h3><p>まず担当内を検索し、弱ければ<b>全体から検索</b>（フォールバック、基準 0.05）</p><p>上位 <b>3 チャンク</b>を使用（CPU、無料）</p></div>
+  <div class="arrow">→</div>
+  <div class="box" style="width:200px"><h3>ローカル LLM</h3><p><b>Gemma 12B</b>（4 ビット、WSL GPU）</p><p>担当の口調 + 共通ルール。チャンクだけを根拠に回答、なければ<b>「回答不可」</b></p></div>
+  <div class="arrow">→</div>
+  <div class="box" style="width:150px"><h3>回答 + 出典</h3><p>[出典: ファイル チャンク N]<br>人が原文を確認</p></div>
+</div>
+
+<div class="row">
+  <div class="card"><h2>ナレッジ</h2>
+    <p>文書 <b>62 件</b> → チャンク <b>425 個</b> → 各 1024 個の数値(.npy)。文書タイトルをチャンクの前に付けて埋め込み。</p>
+    <p><span class="tag w">注意</span>文書の一部は AI が下書きを書き、開発者がレビューしました。</p></div>
+  <div class="card"><h2>運用・監視（5 段階目）</h2>
+    <p>質問ごとにログ 1 行（JSONL）<b>+ MySQL</b> <code>call_logs</code> テーブル。質問の原文は保存せず、文字数のみ記録。</p>
+    <p>集計（Python と SQL の結果が一致）→ <b>異常検知</b>（Isolation Forest、ログ 60 行の<b>デモ用</b>）。</p></div>
+  <div class="card"><h2>Docker 構成（6 段階目の一部）</h2>
+    <p><b>app コンテナ</b>：ルーター・検索・ログ（CPU torch）</p>
+    <p><b>MySQL コンテナ</b>：最小権限の専用アカウント（読み取り・追加のみ）</p>
+    <p><b>LLM サーバー</b>：コンテナ外の WSL で GPU を使用（127.0.0.1 限定）</p>
+    <p>秘密情報は .env のみ。イメージには含めない。</p></div>
+</div>
+
+<div class="row">
+  <div class="card"><h2>測定結果（練習用の質問）</h2>
+    <p>ルーターの担当正解（文書 22 件）</p>
+    <p>キーワード方式 <b>7/24 (29%)</b></p>
+    <div class="bar"><i style="width:29%;background:#9aa4b5"></i></div>
+    <p>埋め込み方式 <b>22/24 (92%)</b></p>
+    <div class="bar"><i style="width:92%;background:var(--built)"></i></div>
+    <p>文書 22→57 件、担当 5→10 名に増やすと 22/24 → <b>20/24</b>（文書が増えると精度が下がる）</p></div>
+  <div class="card warn"><h2>既知の制限</h2>
+    <ul>
+      <li>複数の内容を問う質問は、3 チャンクの制限で<b>一部しか答えない</b></li>
+      <li>チャンク単位の検索失敗（例：ヒントのない TCP の質問）</li>
+      <li>評価用の質問が少なく開発用（未見のテストセットなし）。フォールバック基準 0.05 は練習用の質問に合わせた値</li>
+      <li>攻撃質問によるセキュリティ検証はまだ（脅威マップのみ完成）</li>
+    </ul></div>
+  <div class="card plan"><h2>今後：正式版 Terra Brain</h2>
+    <ul>
+      <li>フレームワーク（LangChain・LlamaIndex・Haystack）に置き換え、<b>同じ文書・質問で比較</b></li>
+      <li>ハイブリッド検索 · リランキング · 質問分解</li>
+      <li>分野（セクター）層 + 金融分野</li>
+      <li>API・Web 画面、AWS デプロイ、AI アシスタントへのツール連携</li>
+    </ul></div>
+</div>
+
+<div class="foot">※ 文書と質問は練習用に自作したもので、実際の利用環境の性能とは異なる可能性があります。検索も LLM も自分の PC 上で動作します（利用料なし）。</div>
+</body></html>
