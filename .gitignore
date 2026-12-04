@@ -1,0 +1,16 @@
+# 비밀 값과 개인 환경은 GitHub에 올리지 않음
+.env
+.venv/
+__pycache__/
+# 용량이 큰 모델 파일, 로컬에서 만든 임베딩 데이터
+*.npy
+# 운영 로그 (질문 기록이 들어갈 수 있으므로 올리지 않음)
+logs/
+# 임베딩·문서 백업 폴더 (개발 중 되돌리기용, 공개할 필요 없음)
+data_backup_docs22/
+data_backup_docs57/
+data_backup_docs59/
+docs_stage2_backup/
+
+# 문서에서 다시 만들어지는 조각 목록 (embed_chunks.py 실행 시 생성)
+data/
