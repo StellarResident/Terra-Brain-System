@@ -158,3 +158,8 @@ During development I used an AI assistant (Claude) for explanations, hints, code
 | `ROADMAP.md`, `SECURITY.md`, `EVAL_*.md`, `DOCS_PLAN.md` | Plan, threat map, evaluation records, document plan |
 | `test_engine.py`, `test_docs/` | Stage-1 search-engine tests and the 5 documents they use |
 | `searcher.py`, `engine.py`, etc. | The search-engine basics from stages 1–2 (keyword search and vector-search exercises) |
+
+---
+
+© 2026 StellarResident. All rights reserved.
+The code, documents and diagrams in this repository may not be copied, redistributed or republished without the author's permission. (No license is granted at this time.)

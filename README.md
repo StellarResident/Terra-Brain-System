@@ -158,3 +158,8 @@ GRANT SELECT, INSERT ON terra_brain.* TO 'terra'@'%';
 | `ROADMAP.md`, `SECURITY.md`, `EVAL_*.md`, `DOCS_PLAN.md` | 계획, 위협 지도, 평가 기록, 문서 계획 |
 | `test_engine.py`, `test_docs/` | 1단계 검색 엔진 테스트와, 그 테스트용 문서 5개 |
 | `searcher.py`, `engine.py` 등 | 1~2단계에서 만든 검색 엔진 기초(키워드 검색, 벡터 검색 연습) |
+
+---
+
+© 2026 StellarResident. All rights reserved.
+이 저장소의 코드, 문서, 그림은 작성자의 허락 없이 복제·재배포·재게시할 수 없습니다. (라이선스는 현재 지정하지 않았습니다.)

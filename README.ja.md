@@ -158,3 +158,8 @@ GRANT SELECT, INSERT ON terra_brain.* TO 'terra'@'%';
 | `ROADMAP.md`, `SECURITY.md`, `EVAL_*.md`, `DOCS_PLAN.md` | 計画、脅威マップ、評価記録、文書計画 |
 | `test_engine.py`, `test_docs/` | 1 段階目の検索エンジンのテストと、そのテスト用文書 5 件 |
 | `searcher.py`, `engine.py` など | 1〜2 段階目で作った検索エンジンの基礎（キーワード検索、ベクトル検索の練習） |
+
+---
+
+© 2026 StellarResident. All rights reserved.
+このリポジトリのコード・文書・図は、作成者の許可なく複製・再配布・再掲載できません。（現時点でライセンスは付与していません。）
