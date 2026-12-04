@@ -1,0 +1,38 @@
+# Terra Brain System — 컨테이너 실행 설정 (docker compose)
+#
+# 켜는 법:   docker compose run --rm app            (기본 명령: DB 연결 시험)
+# 준비물:   docker network create terra-net          (한 번만)
+#           docker network connect terra-net terra-mysql   (기존 MySQL 컨테이너를 같은 네트워크에 연결, 한 번만)
+#
+# 이 파일의 원칙
+#  - 비밀 값은 이 파일에 쓰지 않는다. ${이름} 자리에 .env 파일의 값이 들어간다.
+#  - app에는 "프로그램용 계정"(terra)만 넘기고 root 비밀번호는 넘기지 않는다.
+#  - MySQL은 이미 따로 돌고 있는 terra-mysql을 그대로 쓴다(데이터 보존). 여기서 새로 만들지 않는다.
+
+services:
+  app:
+    build: .
+    image: terra-brain
+    environment:
+      MYSQL_HOST: terra-mysql                              # 같은 네트워크 안에서는 컨테이너 이름이 곧 주소
+      MYSQL_APP_USER: ${MYSQL_APP_USER}
+      MYSQL_APP_PASSWORD: ${MYSQL_APP_PASSWORD}
+      LLM_URL: http://host.docker.internal:8765/generate   # 내 PC(WSL)에서 도는 LLM 서버 (컨테이너에서 닿는 것 확인함)
+      # 모델을 이미 받아 둔 뒤에는 인터넷 확인을 끈다. 켜 두면 백그라운드 스레드가 변환 파일을 기다리며 프로그램이 안 끝난다.
+      # 처음 한 번 모델을 받을 때만:  HF_HUB_OFFLINE=0 docker compose run --rm app ...
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-1}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data:ro        # 임베딩 데이터 (읽기만)
+      - ./logs:/app/logs           # 로그 파일은 컨테이너가 지워져도 내 PC에 남게
+      - hf-cache:/root/.cache/huggingface   # 임베딩 모델(bge-m3, 약 2GB)을 한 번만 받아서 보관
+    networks:
+      - terra-net
+
+volumes:
+  hf-cache:
+
+networks:
+  terra-net:
+    external: true
